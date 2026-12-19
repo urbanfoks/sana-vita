@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sana Vita — мобільна версія (прев'ю)</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    // На справжньому телефоні рамка не потрібна — одразу відкриваємо сайт.
+    if (window.matchMedia('(max-width: 600px)').matches) location.replace('index.html');
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      font-family: Montserrat, system-ui, sans-serif;
+      background: #eef1f4;
+      color: #1f2a37;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px 16px;
+      min-height: 100vh;
+    }
+    .pages { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .pages button {
+      font: 600 13px/1 Montserrat, sans-serif;
+      border: 1px solid #c9d1da;
+      background: #fff;
+      color: inherit;
+      border-radius: 999px;
+      padding: 9px 14px;
+      cursor: pointer;
+    }
+    .pages button[aria-pressed="true"] { background: #1f2a37; border-color: #1f2a37; color: #fff; }
+    .phone {
+      width: 399px;               /* 375 екран + 2×12 рамка */
+      height: min(836px, calc(100vh - 140px));
+      min-height: 560px;
+      padding: 12px;
+      border-radius: 48px;
+      background: #111;
+      box-shadow: 0 30px 60px rgba(17, 24, 39, .25);
+      position: relative;
+    }
+    .phone::before {               /* «чубчик» */
+      content: "";
+      position: absolute;
+      top: 12px; left: 50%;
+      width: 120px; height: 26px;
+      transform: translateX(-50%);
+      background: #111;
+      border-radius: 0 0 16px 16px;
+      z-index: 2;
+    }
+    .phone iframe {
+      width: 375px;
+      height: 100%;
+      border: 0;
+      border-radius: 36px;
+      background: #fff;
+      display: block;
+    }
+    .full { font-size: 13px; color: #5b6776; }
+    .full a { color: inherit; }
+  </style>
+</head>
+<body>
+  <nav class="pages" aria-label="Сторінки">
+    <button data-page="index.html" aria-pressed="true">Головна</button>
+    <button data-page="doctor.html">Лікар</button>
+    <button data-page="hemorrhoids.html">Послуга</button>
+    <button data-page="prices.html">Ціни</button>
+    <button data-page="contacts.html">Контакти</button>
+    <button data-page="booking.html">Запис онлайн</button>
+  </nav>
+
+  <div class="phone">
+    <iframe id="screen" src="index.html" title="Мобільна версія сайту Sana Vita"></iframe>
+  </div>
+
+  <p class="full"><a href="index.html">Відкрити повну (десктопну) версію</a></p>
+
+  <script>
+    var frame = document.getElementById('screen');
+    var buttons = document.querySelectorAll('.pages button');
+    function mark(page) {
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.page === page ? 'true' : 'false'); });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { frame.src = b.dataset.page; mark(b.dataset.page); });
+    });
+    // Підсвічуємо кнопку, якщо перейшли за посиланням усередині «телефона».
+    frame.addEventListener('load', function () {
+      try { mark(frame.contentWindow.location.pathname.split('/').pop() || 'index.html'); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
